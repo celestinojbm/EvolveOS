@@ -48,7 +48,8 @@ import { appendEvent, computeHash } from "../src/lib/eventlog.js";
 import { createUser, grantRole, startSession, endSession, seedAuditChain } from "./audit-seed.js";
 
 const REPO_ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
-const TSX = join(REPO_ROOT, "app", "node_modules", ".bin", "tsx");
+// tsx through Node: the `.bin` shim is a shell script, which Windows cannot spawn.
+const TSX = join(REPO_ROOT, "app", "node_modules", "tsx", "dist", "cli.mjs");
 const DATABASE_URL =
   process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/evolveos";
 const runId = process.env.TEST_RUN_ID ?? String(Date.now());
@@ -466,7 +467,7 @@ function gatePayload(over: Record<string, unknown>): Record<string, unknown> {
 
 /** Run the CLI from the repo root against `dbUrl`; capture status + streams. */
 function runCli(args: string[], dbUrl: string): { code: number; stdout: string; stderr: string } {
-  const r = spawnSync(TSX, ["ops/verify-log.ts", ...args], {
+  const r = spawnSync(process.execPath, [TSX, "ops/verify-log.ts", ...args], {
     cwd: REPO_ROOT,
     env: { ...process.env, DATABASE_URL: dbUrl },
     encoding: "utf8",

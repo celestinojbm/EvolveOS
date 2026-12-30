@@ -515,7 +515,7 @@ describe("productive API — canonical loader only", () => {
 
   it("snapshotRatificationPack returns the canonical snapshot", () => {
     expect(snapshotRatificationPack().packId).toBe("FRP-2026-001");
-    expect(RATIFICATION_PACK_PATH).toMatch(/docs\/RATIFICATION_PACK\.md$/);
+    expect(RATIFICATION_PACK_PATH).toMatch(/docs[\\/]RATIFICATION_PACK\.md$/);
   });
 
   it("no public productive function accepts pack bytes/override, and only flags.ts imports the core", () => {

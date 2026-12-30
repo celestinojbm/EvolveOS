@@ -59,7 +59,7 @@ for await (const p of walk(join(repoRoot, "ops"))) {
 
 const offenders = [];
 for (const p of targets) {
-  const rel = relative(repoRoot, p);
+  const rel = relative(repoRoot, p).replace(/\\/g, "/");
   if (ALLOWLIST.has(rel) || SELF.has(rel)) continue;
   const text = await readFile(p, "utf8");
   text.split("\n").forEach((line, i) => {
